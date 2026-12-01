@@ -1,0 +1,55 @@
+{
+  "name": "pi-desk",
+  "version": "0.1.0",
+  "description": "A desktop sidebar for pi: click a project or session, get the real pi TUI.",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "postinstall": "electron-builder install-app-deps",
+    "package": "node scripts/build.mjs && electron-builder --mac dir"
+  },
+  "build": {
+    "appId": "dev.pi-desk.app",
+    "productName": "pi-desk",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/pi-desk-bridge.ts",
+        "to": "pi-desk-bridge.ts"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/node-pty/**"
+    ],
+    "mac": {
+      "identity": null,
+      "category": "public.app-category.developer-tools"
+    }
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "node-pty": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "author": "Grant Voss"
+}

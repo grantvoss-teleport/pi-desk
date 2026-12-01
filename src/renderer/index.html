@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>pi-desk</title>
+    <link rel="stylesheet" href="xterm.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside id="sidebar">
+      <header id="sidebar-header">
+        <span class="title">pi-desk</span>
+        <span class="actions">
+          <button id="btn-new-project" title="New Project (⌘⇧N)">＋</button>
+          <button id="btn-settings" title="Open Settings (⌘,)">⚙</button>
+        </span>
+      </header>
+      <nav id="tree"></nav>
+    </aside>
+    <div id="resizer"></div>
+    <main id="terminals">
+      <div id="empty">
+        <p>Pick a session on the left, or press <kbd>⌘N</kbd> for a new one.</p>
+      </div>
+    </main>
+
+    <dialog id="prompt">
+      <form method="dialog">
+        <label id="prompt-label" for="prompt-input"></label>
+        <input id="prompt-input" autocomplete="off" spellcheck="false" />
+        <p id="prompt-error"></p>
+        <menu>
+          <button value="cancel" formnovalidate>Cancel</button>
+          <button value="ok" id="prompt-ok">OK</button>
+        </menu>
+      </form>
+    </dialog>
+    <script src="renderer.js"></script>
+  </body>
+</html>
